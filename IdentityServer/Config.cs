@@ -68,6 +68,35 @@ namespace IdentityServer
                     AllowedScopes = { "openid", "profile", "scope2", "userInfo" },
                     AlwaysIncludeUserClaimsInIdToken = true,
                 },
+                new Client
+                {
+                    ClientId = "react1",
+                    ClientName = "React App 1",
+                    AllowedGrantTypes = GrantTypes.Code,
+                    RequireClientSecret = false,
+
+                    RedirectUris = { "http://localhost:5173/callback" },
+                    PostLogoutRedirectUris = { "http://localhost:5173/" },
+                    AllowedCorsOrigins = { "http://localhost:5173" },
+
+                    AllowedScopes = { "openid", "profile", "scope2", "userInfo" },
+                    AllowAccessTokensViaBrowser = true
+                },
+
+                new Client
+                {
+                    ClientId = "react2",
+                    ClientName = "React App 2",
+                    AllowedGrantTypes = GrantTypes.Code,
+                    RequireClientSecret = false,
+
+                    RedirectUris = { "http://localhost:5174/callback" },
+                    PostLogoutRedirectUris = { "http://localhost:5174/" },
+                    AllowedCorsOrigins = { "http://localhost:5174" },
+
+                    AllowedScopes = { "openid", "profile", "scope2", "userInfo" },
+                    AllowAccessTokensViaBrowser = true
+                },
             };
     }
 }
