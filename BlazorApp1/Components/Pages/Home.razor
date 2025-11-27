@@ -1,0 +1,31 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Authorization
+@inject ApiService ApiService
+<PageTitle>Home</PageTitle>
+
+<AuthorizeView Roles="Admin">
+    <Authorized>
+        <h3>Welcome, Admin!</h3>
+        <p>This content is only visible to users with the Admin role.</p>
+    </Authorized>
+</AuthorizeView>
+
+<AuthorizeView Roles="User">
+    <Authorized>
+        <h3>Welcome, User!</h3>
+        <p>This content is only visible to users with the User role.</p>
+    </Authorized>
+</AuthorizeView>
+
+<h1>Secure API Response:</h1>
+<p>@apiResponse</p>
+
+@code
+{
+    private string apiResponse;
+
+    protected override async Task OnInitializedAsync()
+    {
+        apiResponse = await ApiService.GetSecureDataAsync();
+    }
+}
